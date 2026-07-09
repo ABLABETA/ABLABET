@@ -1,9 +1,77 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
 :root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  /* Primary */
+  --color-primary-purple: #958db9;
+  --color-primary-deep-purple: #5B3BF6;
+  --color-primary-blue: #4DB8FF;
+  --color-primary-green: #21C16B;
+
+  /* Semantic */
+  --color-success: #21C16B;
+  --color-warning: #FFC800;
+  --color-streak: #FF8A00;
+  --color-error: #FF4D4F;
+  --color-info: #4DB8FF;
+
+  /* Neutrals */
+  --color-text-primary: #0D132B;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+  --color-surface: #F6F7FB;
+  --color-background: #FFFFFF;
+
+  /* Typography */
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+@media android {
+  :root {
+    --font-sans: 'Poppins', monospace, system-ui;
+  }
+}
+
+@media ios {
+  :root {
+    --font-sans: 'Poppins', -apple-system, system-ui;
+  }
+}
+
+@layer utilities {
+  .page {
+    @apply flex-1 bg-[var(--color-background)] px-6 pb-6 pt-8;
+  }
+
+  .center {
+    @apply items-center justify-center;
+  }
+
+  .title {
+    @apply text-3xl font-semibold text-[var(--color-text-primary)];
+  }
+
+  .body {
+    @apply text-base text-[var(--color-text-secondary)];
+  }
+
+  .box {
+    @apply rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm;
+  }
+
+  .button {
+    @apply rounded-2xl bg-[var(--color-primary-blue)] px-6 py-3 text-white font-semibold;
+  }
+
+  .label {
+    @apply text-sm text-[var(--color-text-secondary)];
+  }
+
+  .bg-surface {
+    @apply bg-[var(--color-surface)];
+  }
+
+  .text-main {
+    @apply text-[var(--color-text-primary)];
+  }
 }
